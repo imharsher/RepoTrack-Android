@@ -1,0 +1,14 @@
+RepoTrack V4 - Count/Search Fix
+
+1. Removed the 4-digit PIN launcher completely. MainActivity is now the APK launcher.
+2. Schema version is 5. On an existing installation, the local case list is canonicalized
+   against the bundled RepoTrack_Data(1).xlsx data: 10,044 unique loan rows.
+3. Firebase Realtime Database is reconciled to that canonical list. Old/stale cloud case
+   records are removed; tracking fields are preserved for matching cases.
+4. Search work is moved off the Android UI thread and dashboard search is debounced.
+5. Exact Loan A/C or Registration searches stop as soon as the unique case is found.
+6. Visit photos, calling, sharing, Firebase sync, and Excel fields are retained.
+7. Version: 1.5 / versionCode 5.
+
+Build:
+    gradlew :app:assembleDebug
