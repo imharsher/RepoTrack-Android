@@ -1,0 +1,18 @@
+<resources>
+    <color name="purple_200">#FFBB86FC</color>
+    <color name="purple_500">#FF6200EE</color>
+    <color name="purple_700">#FF3700B3</color>
+    <color name="teal_200">#FF03DAC5</color>
+    <color name="teal_700">#FF018786</color>
+    <color name="black">#FF000000</color>
+    <color name="white">#FFFFFFFF</color>
+
+    <color name="navy">#052B52</color>
+    <color name="navy_dark">#031D39</color>
+    <color name="teal">#00B887</color>
+    <color name="page_bg">#F5F7FB</color>
+    <color name="text_dark">#172033</color>
+    <color name="muted">#687386</color>
+    <color name="card">#FFFFFF</color>
+    <color name="line">#E2E7EF</color>
+</resources>

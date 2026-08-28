@@ -1,0 +1,6 @@
+{
+  "name": "RepoTrack",
+  "description": "RepoTrack vehicle repossession and field recovery management app",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
