@@ -13,6 +13,10 @@
         <activity
             android:name="com.repotrack.app.MainActivity"
             android:screenOrientation="portrait"
+            android:exported="false" />
+        <activity
+            android:name="com.repotrack.app.ModernHomeActivity"
+            android:screenOrientation="portrait"
             android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
