@@ -13,28 +13,29 @@ jobs:
         uses: actions/checkout@v4
 
       - name: Set up JDK 21
-        uses: actions/setup-java@v4
+        uses: actions/setup-java@v5
         with:
           distribution: temurin
           java-version: '21'
           cache: gradle
 
-      - name: Make Gradle executable
-        run: chmod +x gradlew
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '9.3.1'
 
       - name: Clean
-        run: ./gradlew clean
+        run: gradle clean
 
       - name: Unit tests
-        run: ./gradlew test
+        run: gradle test
 
       - name: Assemble debug APK
-        run: ./gradlew assembleDebug --stacktrace
+        run: gradle assembleDebug --stacktrace
 
       - name: Package source project
         run: |
-          rm -rf .git
-          zip -qr ../RepoTrack_fully_tested_project.zip . -x '*.gradle/*' -x '.gradle/*'
+          zip -qr RepoTrack_fully_tested_project.zip . -x '.git/*' -x '.gradle/*' -x 'app/build/*' -x '*.gradle/*'
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
