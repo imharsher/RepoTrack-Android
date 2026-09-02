@@ -24,6 +24,35 @@ jobs:
         with:
           gradle-version: '9.3.1'
 
+      - name: Create Firebase config
+        env:
+          GOOGLE_SERVICES_JSON_B64: ${{ secrets.GOOGLE_SERVICES_JSON_B64 }}
+          GOOGLE_SERVICES_JSON: ${{ secrets.GOOGLE_SERVICES_JSON }}
+        run: |
+          if [ -n "$GOOGLE_SERVICES_JSON_B64" ]; then
+            printf '%s' "$GOOGLE_SERVICES_JSON_B64" | base64 --decode > app/google-services.json
+          elif [ -n "$GOOGLE_SERVICES_JSON" ]; then
+            printf '%s' "$GOOGLE_SERVICES_JSON" > app/google-services.json
+          else
+            echo "::error::Missing Firebase config. Add GOOGLE_SERVICES_JSON_B64 or GOOGLE_SERVICES_JSON as a GitHub Actions secret."
+            exit 1
+          fi
+
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+
+          data = json.loads(Path("app/google-services.json").read_text())
+          packages = [
+              client.get("client_info", {})
+                  .get("android_client_info", {})
+                  .get("package_name")
+              for client in data.get("client", [])
+          ]
+          if "com.repotrack.app" not in packages:
+              raise SystemExit("google-services.json does not contain the com.repotrack.app Android client")
+          PY
+
       - name: Clean
         run: gradle clean
 
@@ -35,7 +64,7 @@ jobs:
 
       - name: Package source project
         run: |
-          zip -qr RepoTrack_fully_tested_project.zip . -x '.git/*' -x '.gradle/*' -x 'app/build/*' -x '*.gradle/*'
+          zip -qr RepoTrack_fully_tested_project.zip . -x '.git/*' -x '.gradle/*' -x 'app/build/*' -x '*.gradle/*' -x 'app/google-services.json'
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
